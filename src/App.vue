@@ -1,6 +1,19 @@
 <script setup>
 import EventCard from '@/components/EventCard.vue'
 import BookingItem from '@/components/BookingItem.vue'
+import { onMounted, ref } from 'vue'
+
+const events = ref([]);
+
+const fetchEvents = async () => {
+  const response = await fetch('http://localhost:3001/events');
+  events.value = await response.json();
+  console.log(events.value);
+};
+
+onMounted(() => {
+  fetchEvents();
+})
 </script>
 
 <template>
@@ -8,7 +21,7 @@ import BookingItem from '@/components/BookingItem.vue'
     <h1 class="text-4xl">Event Booking App</h1>
     <h2 class="text-2xl font-medium">All Events</h2>
     <section class="grid grid-cols-2 gap-8">
-      <EventCard @register="console.log('Registered!')" v-for="i in 8" :key="i" title="Vue Conference 2025" when="01-01-2025" description="Test description" />
+      <EventCard @register="console.log('Registered!')" v-for="event in events" :key="event.id" :title="event.title" :when="event.date" :description="event.description" />
     </section>
     <h2 class="text-2xl font-medium">Your Bookings</h2>
     <section class="grid grid-cols-1 gap-4">
