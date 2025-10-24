@@ -83,7 +83,7 @@ onMounted(() => {
         />
       </template>
       <template v-else>
-        <LoadingBookingItem v-for="i in 2" :key="i" />
+        <LoadingBookingItem v-for="i in 4" :key="i" />
       </template>
     </section>
   </main>
