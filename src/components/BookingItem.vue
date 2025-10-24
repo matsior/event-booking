@@ -1,15 +1,20 @@
 <script setup>
 import SectionCard from '@/components/SectionCard.vue'
 import RoundButton from '@/components/RoundButton.vue'
+
 defineProps({
-  eventTitle: String
+  eventTitle: String,
+  status: String,
 })
 </script>
 
 <template>
   <SectionCard>
     <div class="flex justify-between">
-      <div>{{ eventTitle }}</div>
+      <div class="flex space-x-2">
+        <div>{{ eventTitle }}</div>
+        <div>{{ status }}</div>
+      </div>
       <RoundButton variant="danger">Cancel</RoundButton>
     </div>
   </SectionCard>

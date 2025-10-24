@@ -31,21 +31,40 @@ const fetchBookings = async () => {
 }
 
 const handleRegistration = async (event) => {
+  if (bookings.value.some((b) => b.eventId === event.id && b.userId === 1)) {
+    alert('You are already registered for this event.')
+    return
+  }
+
   const newBooking = {
     id: Date.now().toString(),
     userId: 1,
     eventId: event.id,
     eventTitle: event.title,
+    status: 'pending',
   }
 
-  await fetch('http://localhost:3001/bookings', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...newBooking,
-      status: 'confirmed',
-    }),
-  })
+  bookings.value.push(newBooking)
+
+  try {
+    const response = await fetch('http://localhost:3001/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...newBooking,
+        status: 'confirmed',
+      }),
+    })
+    if (response.ok) {
+      const index = bookings.value.findIndex((b) => b.id === newBooking.id)
+      bookings.value[index] = await response.json()
+    } else {
+      throw new Error('Failed to complete booking')
+    }
+  } catch (e) {
+    console.error('Failed to register for event: ', e)
+    bookings.value = bookings.value.filter((b) => b.id !== newBooking.id)
+  }
 }
 
 onMounted(() => {
@@ -80,6 +99,7 @@ onMounted(() => {
           v-for="booking in bookings"
           :key="booking.id"
           :event-title="booking.eventTitle"
+          :status="booking.status"
         />
       </template>
       <template v-else>
