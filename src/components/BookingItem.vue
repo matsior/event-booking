@@ -6,6 +6,8 @@ defineProps({
   eventTitle: String,
   status: String,
 })
+
+defineEmits(['canceled'])
 </script>
 
 <template>
@@ -15,7 +17,7 @@ defineProps({
         <div>{{ eventTitle }}</div>
         <div>{{ status }}</div>
       </div>
-      <RoundButton variant="danger">Cancel</RoundButton>
+      <RoundButton variant="danger" @click="$emit('canceled')">Cancel</RoundButton>
     </div>
   </SectionCard>
 </template>
