@@ -4,6 +4,9 @@ import EventCard from '@/components/EventCard.vue'
 import { onMounted, ref } from 'vue'
 import SectionCard from '@/components/SectionCard.vue'
 import RoundButton from '@/components/RoundButton.vue'
+import useBookings from '@/composables/useBookings'
+
+const { handleRegistration } = useBookings()
 
 const events = ref([])
 const loading = ref(false)
@@ -23,7 +26,6 @@ const fetchEvents = async () => {
 }
 
 onMounted(() => fetchEvents())
-defineEmits(['register'])
 </script>
 
 <template>
@@ -40,7 +42,7 @@ defineEmits(['register'])
       <template v-if="!loading">
         <template v-if="events.length">
           <EventCard
-            @register="$emit('register', event)"
+            @register="handleRegistration(event)"
             v-for="event in events"
             :key="event.id"
             :title="event.title"
